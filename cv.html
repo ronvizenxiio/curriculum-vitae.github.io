@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Modern - Mark Smith Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #eef2f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* Container Utama CV */
+        .cv-card {
+            width: 100%;
+            max-width: 850px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ==================== KOLOM KIRI (NAVY) ==================== */
+        .left-column {
+            flex: 1.2;
+            min-width: 320px;
+            background-color: #0f2d4a; /* Warna Navy */
+            color: #ffffff;
+            padding: 3rem 2.5rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .header-left .subtitle {
+            color: #4da3ff;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        /* Pengaturan Section di Kolom Kiri */
+        .left-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .left-title {
+            background-color: #ffffff;
+            color: #0f2d4a;
+            padding: 0.4rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .left-section p {
+            font-size: 0.9rem;
+            color: #d1e2f3;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Item Edukasi & Pengalaman */
+        .history-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .history-item h4 {
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .history-item .institution {
+            font-size: 0.85rem;
+            color: #a3c7ed;
+            margin-bottom: 0.2rem;
+        }
+
+        .history-item .year {
+            font-size: 0.8rem;
+            color: #4da3ff;
+            font-weight: bold;
+        }
+
+
+        /* ==================== KOLOM KANAN (PUTIH) ==================== */
+        .right-column {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8fafc;
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Efek Lengkungan / Asimetris Bagian Atas */
+        .photo-wrapper {
+            position: absolute;
+            top: 0;
+            left: -40px;
+            width: 180px;
+            height: 180px;
+            background-color: #f8fafc;
+            padding: 10px;
+            border-radius: 0 0 100px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            z-index: 2;
+        }
+
+        /* Pengganti jika layout di-stack pada layar hp */
+        @media (max-width: 664px) {
+            .photo-wrapper {
+                position: relative;
+                left: 0;
+                margin: 0 auto 2rem auto;
+                border-radius: 50%;
+            }
+            .right-column {
+                padding-top: 1rem;
+            }
+        }
+
+        .profile-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Potongan melengkung mirip contoh */
+            object-fit: cover;
+            background-color: #ddd;
+            border: 3px solid #0f2d4a;
+        }
+
+        /* Margin penyesuaian konten kanan agar tidak tertabrak foto */
+        .right-content-start {
+            margin-top: 10rem;
+        }
+
+        @media (max-width: 664px) {
+            .right-content-start {
+                margin-top: 0;
+            }
+        }
+
+        .right-section {
+            margin-bottom: 2rem;
+        }
+
+        .right-title {
+            color: #0f2d4a;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #0f2d4a;
+            padding-bottom: 0.2rem;
+            display: inline-block;
+        }
+
+        /* Detail Kontak */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .contact-item span {
+            font-weight: bold;
+            color: #0f2d4a;
+            width: 80px;
+            display: inline-block;
+        }
+
+        /* Skill Lingkaran (Circular Progress Skill) */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .skill-circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circle-progress {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(#0f2d4a 80%, #e2e8f0 0); /* 80% represents proficiency */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .circle-inner {
+            width: 46px;
+            height: 46px;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #0f2d4a;
+        }
+
+        .skill-name {
+            font-size: 0.8rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        /* Variasi persentase lingkaran skill */
+        .sk-2 { background: conic-gradient(#0f2d4a 75%, #e2e8f0 0); }
+        .sk-3 { background: conic-gradient(#0f2d4a 90%, #e2e8f0 0); }
+
+        /* Bahasa / Progres Bar Garis */
+        .lang-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .lang-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #4a5568;
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: #0f2d4a;
+            border-radius: 3px;
+        }
+
+        /* Tombol Navigasi Kembali ke Login (Sesuai Ketentuan Tugas) */
+        .nav-box {
+            margin-top: 1.5rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            background-color: #0f2d4a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 10px rgba(15, 45, 74, 0.3);
+        }
+
+        .btn-back:hover {
+            background-color: #1a4a75;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-card">
+        
+        <div class="left-column">
+            <div class="header-left">
+                <h1>RONI SAMUDRA</h1>
+                <div class="subtitle">Generalis IT</div>
+            </div>
+
+            <div class="left-section">
+                <div class="left-title">Tentang Saya</div>
+                <p>Mahasiswa Strata Satu (S1) Sistem Informasi di Universitas Hamzanwadi dengan minat besar dalam bidang teknologi informasi dan bisnis, yang mendorong saya untuk mempelajari sistem informasi secara mendalam dengan harapan dapat berkontribusi untuk UMKM serta memanfaatkan knowledge yang saya miliki untuk mendukung proses bisnis saya sendiri. Saya juga sering berinovasi dalam desain antarmuka pengguna (Desain UI), serta saya memiliki pengalaman berorganisasi diluar kampus, khususnya organisasi lingkup kabupaten.</p>
+            </div>
+
+            <div class="left-section">
+                <div class="left-title">Pendidikan</div>
+                
+                <div class="history-item">
+                    <h4>Sarjana Sistem Informasi</h4>
+                    <div class="institution">Universitas Hamzanwadi</div>
+                    <div class="year">2024 - Sekarang</div>
+                </div>
+
+                <div class="history-item">
+                    <h4>Ilmu Pengetahuan Alam</h4>
+                    <div class="institution">MAS YADAMA</div>
+                    <div class="year">2020 - 2024</div>
+                </div>
+            </div>
+
+            <div class="left-section">
+                <div class="left-title">Pengalaman</div>
+
+                <div class="history-item">
+                    <h4>UI/UX Food Delivery (Proyek Mandiri)</h4>
+                    <div class="institution">Food Delivery</div>
+                    <div class="year">2024</div>
+                </div>
+
+                <div class="history-item">
+                    <h4>Frontend Developer (Proyek Mandiri)</h4>
+                    <div class="institution">MathQuest Educational RPG Game</div>
+                    <div class="year">2025</div>
+                </div>
+
+                <div class="history-item">
+                    <h4>Fullstack Developer & Designer</h4>
+                    <div class="institution">KSD Distro E-Commerce Platform</div>
+                    <div class="year">2025</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="photo-wrapper">
+                <img src="foto-profile.jpg" alt="RONI SAMUDRA" class="profile-photo" onerror="this.src='https://via.placeholder.com/150'">
+            </div>
+
+            <div class="right-content-start">
+                <div class="right-section">
+                    <div class="right-title">Contact</div>
+                    <div class="contact-item"><span>Telepon:</span> +62 83 111 971 278</div>
+                    <div class="contact-item"><span>Email:</span> roni199107@gmail.com</div>
+                    <div class="contact-item"><span>Instagram:</span> @rnsmdra</div>
+                    <div class="contact-item"><span>Website:</span> ronvizenxiio.githup.io</div>
+                    <div class="contact-item"><span>GitHub:</span> github.com/ronvizenxiio</div>
+                    <div class="contact-item"><span>Linkedin:</span> https://www.linkedin.com/in/roni-samudra-99997a382</div>
+                    <div class="contact-item"><span>Alamat:</span> Lombok, Indonesia</div>
+                </div>
+
+                <div class="right-section">
+                    <div class="right-title">Skills</div>
+                    <div class="skills-container">
+                        <div class="skill-circle-item">
+                            <div class="circle-progress"><div class="circle-inner">80%</div></div>
+                            <div class="skill-name">HTML / CSS / Python / PHP</div>
+                        </div>
+                        <div class="skill-circle-item">
+                            <div class="circle-progress sk-2"><div class="circle-inner">95%</div></div>
+                            <div class="skill-name">CorelDRAW / Photoshop / Figma / MYSQL</div>
+                        </div>
+                        <div class="skill-circle-item">
+                            <div class="circle-progress sk-3"><div class="circle-inner">90%</div></div>
+                            <div class="skill-name">UI/UX Design</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-section">
+                    <div class="right-title">Bahasa</div>
+                    
+                    <div class="lang-item">
+                        <div class="lang-label"><span>Bahasa Indonesia</span><span>100%</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+                    </div>
+
+                    <div class="lang-item">
+                        <div class="lang-label"><span>Bahasa Inggris</span><span>85%</span></div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-box">
+        <a href="login.html" class="btn-back">&larr; Kembali ke Login</a>
+    </div>
+
+</body>
+</html>
